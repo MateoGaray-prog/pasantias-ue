@@ -1,0 +1,219 @@
+<meta charset="utf-8">
+<title>Pasantías en la UE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for students, clear and dense
+   IDEA a European job board: the flag's blue field with gold markers
+   PICTURE the country strip: one gold bar per EU country, sized by live results, click to filter
+   COLOUR EU blue #0b2e8a field, gold #ffcc00 bars, white ground, ink #0d1530
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: blue band = title left, country bars right; then filters row and list. phone: title, bars (top 8), filters, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--ink:light-dark(#0d1530,#e8ecf7);--soft:light-dark(#5a6380,#9aa3bd);--line:light-dark(#dfe3ee,#1f2840);--panel:light-dark(#f4f6fb,#111830);--blue:#0b2e8a;--blue2:light-dark(#0b2e8a,#7f9dff);--gold:#ffcc00;--chip:light-dark(#e8edfb,#18224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:2.2rem}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font:800 clamp(34px,4.6vw,52px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lead{margin:0 0 20px;color:#d6defa;max-width:34em}
+.big{font:800 clamp(44px,6vw,72px)/1 Archivo,sans-serif;color:var(--gold);letter-spacing:-.02em}
+.big small{display:block;font:500 15px/1.4 Inter,sans-serif;color:#d6defa;letter-spacing:0;margin-top:6px}
+.stamp{font-size:13px;color:#aebbe8;margin-top:18px}
+.bars h2{font:700 17px/1.3 Archivo,sans-serif;margin:0 0 10px;color:#fff}
+.bars ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.bar{break-inside:avoid;display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;align-items:center;gap:8px;width:100%;background:none;border:0;color:#fff;font:14px Inter,sans-serif;padding:3px 0;cursor:pointer;text-align:left;border-radius:4px}
+.bar .t{height:12px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;color:#d6defa}
+.bar:hover .c,.bar:focus-visible .c{text-decoration:underline}
+.bar.on{background:rgba(255,204,0,.16)}.bar.on .c{font-weight:600;color:var(--gold)}
+.bar.zero{opacity:.4}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.frow+.frow{margin-top:10px}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
+#q{flex:1 1 260px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer}
+.chip span{color:var(--soft);font-variant-numeric:tabular-nums;margin-left:4px}
+.chip:hover{border-color:var(--blue2)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}.chip.on span{color:var(--gold)}
+.subrow{margin-top:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.subrow .lbl{font:600 14px Inter,sans-serif;margin:0 0 8px}
+.subrow .lbl span{font-weight:400;color:var(--soft)}
+.chip.sub{min-height:34px;padding:6px 11px;font-size:13.5px}
+.chip.sub.zero{opacity:.5}
+.chip.sub.on{background:var(--gold);border-color:var(--gold);color:#0d1530}.chip.sub.on span{color:#0d1530}
+.tag.sp{background:light-dark(#fff4c2,#3a3110);color:light-dark(#5c4700,#ffd84d)}
+.reset{background:none;border:0;color:var(--blue2);font:600 14px Inter,sans-serif;cursor:pointer;padding:8px}
+.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px;padding-block:14px 4px}
+.list{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.job a{font:600 17px/1.35 Inter,sans-serif;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.job a:hover{color:var(--blue2);text-decoration:underline}
+.meta{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta b{font-weight:600;color:var(--ink)}
+.tag{display:inline-block;font:500 13px Inter,sans-serif;background:var(--chip);color:var(--blue2);border-radius:4px;padding:1px 7px}
+.side{text-align:right;font-size:14px;color:var(--soft);white-space:nowrap}
+.snip{grid-column:1/-1;font-size:14.5px;color:var(--soft);margin:4px 0 0;max-width:78ch}
+.more{display:block;margin:24px auto;font:600 15px Inter,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px 22px;min-height:44px;cursor:pointer}
+.empty{padding:48px 0;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-block:28px 40px;font-size:14px;color:var(--soft)}
+footer a{color:var(--blue2)}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.bars ol{columns:1}.bars li:nth-child(n+9){display:none}.bars.all li{display:list-item}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}.side{text-align:left}.filters{position:static}}
+@media(prefers-reduced-motion:reduce){.bar .t i{transition:none}}
+</style>
+
+<header class="pad">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Pasantías en la Unión Europea</h1>
+      <p class="lead">Ofertas de pasantía, prácticas y trainee de los 27 países de la UE y del Reino Unido, reunidas de varias bolsas de empleo y ordenadas por carrera.</p>
+      <div class="big" id="total">…<small>pasantías activas</small></div>
+      <div class="stamp" id="stamp">Cargando ofertas…</div>
+    </div>
+    <div class="bars">
+      <h2 id="barsTitle">Dónde están</h2>
+      <ol id="bars"></ol>
+      <button class="reset" id="allBars" hidden style="color:var(--gold)">Ver todos los países</button>
+    </div>
+  </div>
+</header>
+
+<section class="filters pad">
+  <div class="wrap">
+    <div class="frow">
+      <input id="q" type="search" placeholder="Buscar: aeroespacial, marketing, Berlín, Praktikum…" aria-label="Buscar">
+      <select id="mode" aria-label="Modalidad"><option value="">Presencial y remoto</option><option value="onsite">Solo presencial</option><option value="remote">Solo remoto</option></select>
+      <select id="src" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
+      <button class="reset" id="reset">Limpiar filtros</button>
+    </div>
+    <div class="frow"><div class="chips" id="careers"></div></div>
+    <div class="subrow" id="subRow" hidden><p class="lbl" id="subLbl"></p><div class="chips" id="subs"></div></div>
+  </div>
+</section>
+
+<main class="pad">
+  <div class="wrap">
+    <div class="status"><span id="count"></span><span id="active"></span></div>
+    <ul class="list" id="list"></ul>
+    <button class="more" id="more" hidden>Ver más</button>
+  </div>
+</main>
+
+<footer class="pad">
+  <div class="wrap">
+    Fuentes: <a href="https://europa.eu/eures/portal/jv-se/home?lang=es">EURES</a> (portal de empleo de la Comisión Europea), <a href="https://www.arbeitnow.com/">Arbeitnow</a>, <a href="https://jobicy.com/">Jobicy</a>, <a href="https://www.adzuna.com/">Adzuna</a>, <a href="https://www.reed.co.uk/">Reed</a>, <a href="https://www.infojobs.net/">InfoJobs</a> y portales de empleo de empresas (Greenhouse, Lever, Ashby), según las que estén activas en cada actualización. Cada oferta enlaza al aviso original; postulá siempre desde ahí. La carrera y la especialidad se asignan automáticamente y pueden no ser exactas.
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+const PAGE = 40;
+const st = {q: "", career: "", sub: "", country: "", mode: "", src: "", shown: PAGE};
+let D = null;
+
+const fmtDate = iso => {
+  if (!iso) return "";
+  const d = new Date(iso + "T12:00:00Z"), days = Math.round((Date.now() - d) / 864e5);
+  if (days <= 0) return "hoy";
+  if (days === 1) return "ayer";
+  if (days < 30) return `hace ${days} días`;
+  return d.toLocaleDateString("es", {day: "numeric", month: "short", year: "numeric"});
+};
+
+const match = (o, ...skip) =>
+  (skip.includes("career") || !st.career || o.career === st.career) &&
+  (skip.includes("sub") || !st.sub || (st.sub === "_none" ? !o.subs.length : o.subs.includes(st.sub))) &&
+  (skip.includes("country") || !st.country || o.countries.includes(st.country)) &&
+  (!st.mode || (st.mode === "remote") === !!o.remote) &&
+  (!st.src || o.source === st.src) &&
+  (!st.q || o._t.includes(st.q));
+
+function renderBars() {
+  const counts = {};
+  for (const o of D.offers) if (match(o, "country")) for (const c of o.countries) counts[c] = (counts[c] || 0) + 1;
+  const rows = Object.keys(D.countries).map(c => [c, counts[c] || 0]).sort((a, b) => b[1] - a[1] || D.countries[a[0]].localeCompare(D.countries[b[0]]));
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  $("#bars").innerHTML = rows.map(([c, n]) =>
+    `<li><button class="bar${c === st.country ? " on" : ""}${n ? "" : " zero"}" data-c="${esc(c)}" aria-pressed="${c === st.country}">
+      <span class="c">${esc(D.countries[c])}</span><span class="t"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span><span class="n">${n.toLocaleString("es")}</span></button></li>`).join("");
+  $("#barsTitle").textContent = st.country ? `Filtrando por ${D.countries[st.country]} (tocá de nuevo para quitar)` : "Dónde están, por país";
+}
+
+function renderChips() {
+  const counts = {};
+  for (const o of D.offers) if (match(o, "career", "sub")) counts[o.career] = (counts[o.career] || 0) + 1;
+  const all = Object.values(counts).reduce((a, b) => a + b, 0);
+  $("#careers").innerHTML = `<button class="chip${st.career ? "" : " on"}" data-k="">Todas las carreras<span>${all.toLocaleString("es")}</span></button>` +
+    Object.entries(D.careers).map(([k, label]) =>
+      `<button class="chip${k === st.career ? " on" : ""}" data-k="${esc(k)}" aria-pressed="${k === st.career}">${esc(label)}<span>${(counts[k] || 0).toLocaleString("es")}</span></button>`).join("");
+}
+
+function renderSubs() {
+  $("#subRow").hidden = !st.career || st.career === "otras";
+  if ($("#subRow").hidden) return;
+  const counts = {_none: 0};
+  for (const o of D.offers) if (match(o, "sub")) { if (!o.subs.length) counts._none++; for (const s of o.subs) counts[s] = (counts[s] || 0) + 1; }
+  const subs = Object.entries(D.specialties).filter(([, v]) => v.area === st.career).map(([k, v]) => [k, v.label, counts[k] || 0]).sort((a, b) => b[2] - a[2] || a[1].localeCompare(b[1]));
+  if (counts._none) subs.push(["_none", "Sin especialidad identificada", counts._none]);
+  $("#subLbl").innerHTML = `Especialidad en ${esc(D.careers[st.career])} <span>(elegí una para acotar)</span>`;
+  $("#subs").innerHTML = `<button class="chip sub${st.sub ? "" : " on"}" data-k="">Todas</button>` + subs.map(([k, label, n]) =>
+    `<button class="chip sub${k === st.sub ? " on" : ""}${n ? "" : " zero"}" data-k="${esc(k)}" aria-pressed="${k === st.sub}">${esc(label)}<span>${n.toLocaleString("es")}</span></button>`).join("");
+}
+
+function renderList() {
+  const res = D.offers.filter(o => match(o));
+  $("#total").firstChild.nodeValue = res.length.toLocaleString("es");
+  $("#count").textContent = res.length ? `Mostrando ${Math.min(st.shown, res.length).toLocaleString("es")} de ${res.length.toLocaleString("es")} ofertas, las más recientes primero` : "";
+  const act = [st.career && D.careers[st.career], st.sub && (st.sub === "_none" ? "Sin especialidad" : D.specialties[st.sub].label), st.country && D.countries[st.country], st.mode && (st.mode === "remote" ? "Remoto" : "Presencial"), st.src, st.q && `“${$("#q").value.trim()}”`].filter(Boolean);
+  $("#active").textContent = act.length ? "Filtros: " + act.join(" · ") : "";
+  $("#list").innerHTML = res.length ? res.slice(0, st.shown).map(o => `
+    <li class="job">
+      <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.title)}</a>
+      <div class="side">${esc(fmtDate(o.posted))}</div>
+      <div class="meta">${o.company && !/^(non renseign|not specified|n\/a|unknown|-)/i.test(o.company) ? `<b>${esc(o.company)}</b>` : ""}<span>${esc(o.countries.map(c => D.countries[c]).join(", "))}${o.city && !o.remote ? " · " + esc(o.city) : ""}${o.remote ? " · Remoto" : ""}</span><span class="tag">${esc(D.careers[o.career])}</span>${o.subs.map(s => `<span class="tag sp">${esc(D.specialties[s].label)}</span>`).join("")}<span>vía ${esc(o.source)}</span></div>
+      ${o.snippet ? `<p class="snip">${esc(o.snippet)}</p>` : ""}
+    </li>`).join("") : `<li class="empty">No hay pasantías con estos filtros. Probá quitar alguno o buscar en otro idioma (por ejemplo “Praktikum” o “stage”).</li>`;
+  $("#more").hidden = res.length <= st.shown;
+}
+
+function render() { renderBars(); renderChips(); renderSubs(); renderList(); }
+const update = () => { st.shown = PAGE; render(); };
+
+$("#bars").addEventListener("click", e => { const b = e.target.closest(".bar"); if (!b) return; st.country = st.country === b.dataset.c ? "" : b.dataset.c; update(); });
+$("#careers").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; st.career = b.dataset.k; st.sub = ""; update(); });
+$("#subs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; st.sub = b.dataset.k; update(); });
+let t; $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { st.q = norm(e.target.value.trim()); update(); }, 150); });
+$("#mode").addEventListener("change", e => { st.mode = e.target.value; update(); });
+$("#src").addEventListener("change", e => { st.src = e.target.value; update(); });
+$("#more").addEventListener("click", () => { st.shown += PAGE; renderList(); });
+$("#allBars").addEventListener("click", () => { document.querySelector(".bars").classList.toggle("all"); });
+$("#reset").addEventListener("click", () => { Object.assign(st, {q: "", career: "", sub: "", country: "", mode: "", src: ""}); $("#q").value = ""; $("#mode").value = ""; $("#src").value = ""; update(); });
+if (matchMedia("(max-width:860px)").matches) $("#allBars").hidden = false;
+
+fetch("offers.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  D = data;
+  for (const o of D.offers) o.subs = o.subs || [], o._t = norm([o.title, o.company, o.city, o.snippet, D.careers[o.career], ...o.subs.map(s => D.specialties[s].label), ...o.countries.map(c => D.countries[c])].join(" "));
+  const srcs = [...new Set(D.offers.map(o => o.source))].sort();
+  $("#src").insertAdjacentHTML("beforeend", srcs.map(s => `<option>${esc(s)}</option>`).join(""));
+  const g = new Date(D.generated);
+  $("#stamp").textContent = `Actualizado el ${g.toLocaleDateString("es", {day: "numeric", month: "long", year: "numeric"})} · ${srcs.length} fuentes`;
+  render();
+}).catch(err => {
+  $("#stamp").textContent = "No se pudieron cargar las ofertas.";
+  $("#list").innerHTML = `<li class="empty">No se encontró el archivo de datos (offers.json). Ejecutá el recolector y volvé a cargar.</li>`;
+});
+}
+</script>

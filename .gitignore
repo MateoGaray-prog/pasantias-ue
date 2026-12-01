@@ -1,0 +1,6 @@
+# Los datos se generan en cada corrida de GitHub Actions; no se versionan.
+data/
+web/offers.json
+__pycache__/
+*.pyc
+.env
